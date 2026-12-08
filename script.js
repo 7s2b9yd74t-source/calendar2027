@@ -24,7 +24,7 @@ function render() {
   }
 
    // 有自己選的照片就用它，否則用網站上的
-  const src = photos[month] || `${month + 1}.jpg`;
+  const src = photos[month] || `${month + 1}.jpeg`;
   photo.style.backgroundImage = `url(${src})`;
   photo.textContent = '';
 }
@@ -139,3 +139,4 @@ document.querySelector('#pdf').addEventListener('click', () => {
   render();
   setTimeout(() => window.print(), 500);  // 等照片載入
 });
+for (let m = 1; m <= 12; m++) new Image().src = `${m}.jpeg`;
