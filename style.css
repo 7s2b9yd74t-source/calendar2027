@@ -1,0 +1,49 @@
+* { box-sizing: border-box; margin: 0; }
+
+.page {
+  width: min(100%, 700px);
+  aspect-ratio: 210 / 297;   /* A4 比例 */
+  margin: auto;
+  display: flex;
+  flex-direction: column;    /* 由上往下排 */
+}
+.photo {
+  height: 55%;
+  background: #ddd;
+  background-size: contain;      /* 整張圖片*/
+  background-position: center; /* 置中 */
+  cursor: pointer;             /* 滑鼠變手指 */
+}
+h1 { display: flex; justify-content: space-between; padding: 2%; }
+.grid {
+  flex: 1;                   /* 吃掉剩下的高度 */
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);  /* 一週 7 欄 */
+  grid-template-rows: 30px;  /* 星期列 */
+  grid-auto-rows: 1fr;       /* 日期列平均分配 */
+  gap: 4px;
+  padding: 2%;
+}
+.grid div { border: 1px solid #ccc; padding: 4px; font-size: 14px; }
+nav { display: flex; justify-content: center; gap: 20px; padding: 10px; }
+button { font-size: 18px; padding: 8px 16px; }
+.page {
+  background: white;
+  width: min(100%, 700px, 62vh);  /* 整頁縮到螢幕內，才看得到摺痕 */
+}
+/* 列印用的 12 頁，平常藏在畫面外 */
+#print { position: absolute; left: -9999px; top: 0; }
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  body > *:not(#print) { display: none !important; }
+  #print { position: static; }
+  #print .page {
+    width: 210mm;
+    height: 296mm;
+    break-after: page;   /* 一個月一頁 */
+    overflow: hidden;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
