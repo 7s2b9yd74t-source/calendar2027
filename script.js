@@ -23,8 +23,10 @@ function render() {
     grid.appendChild(cell);
   }
 
-  photo.style.backgroundImage = photos[month] ? `url(${photos[month]})` : '';
-  photo.textContent = photos[month] ? '' : '點我放照片';
+   // 有自己選的照片就用它，否則用網站上的
+  const src = photos[month] || `${month + 1}.jpg`;
+  photo.style.backgroundImage = `url(${src})`;
+  photo.textContent = '';
 }
 
 let busy = false;   // 翻頁中不重複觸發
